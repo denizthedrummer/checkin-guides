@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome | Aria Ocean 206 · Nuevo Vallarta</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ocean:#1a6b8a;--ocean-dark:#0f4a63;--ocean-light:#2a8aad;--sand:#f5ede0;--sand-dark:#e8d9c4;--coral:#e07050;--coral-light:#f08868;--palm:#2d6a4f;--text:#1a1a2e;--text-muted:#5a6475;--white:#ffffff;--card-bg:#ffffff;--border:rgba(26,107,138,0.12);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;padding-bottom:90px;}
+.hero{background:linear-gradient(160deg,var(--ocean-dark) 0%,var(--ocean) 50%,var(--ocean-light) 100%);color:white;padding:40px 24px 80px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cellipse cx='200' cy='180' rx='300' ry='80' fill='rgba(255,255,255,0.04)'/%3E%3Cellipse cx='50' cy='100' rx='120' ry='60' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E") center/cover;pointer-events:none;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;backdrop-filter:blur(8px);}
+.hero-greeting{font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,38px);line-height:1.2;margin-bottom:6px;}
+.hero-greeting em{font-style:italic;color:#a8ddf0;}
+.hero-subtitle{font-size:14px;opacity:0.8;margin-bottom:20px;font-weight:300;}
+.hero-info-row{display:flex;gap:10px;flex-wrap:wrap;}
+.hero-chip{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.25);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;backdrop-filter:blur(8px);}
+.hero-chip .icon{font-size:15px;}
+.hero-chip strong{font-weight:700;font-size:13px;}
+.tab-bar-wrap{position:sticky;top:0;z-index:100;background:var(--ocean-dark);box-shadow:0 4px 20px rgba(0,0,0,0.18);}
+.tab-bar{display:flex;max-width:600px;margin:0 auto;}
+.tab-btn{flex:1;background:none;border:none;color:rgba(255,255,255,0.55);padding:16px 8px 14px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;position:relative;transition:color 0.25s;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.tab-btn .tab-icon{font-size:18px;}
+.tab-btn::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:3px;background:var(--coral-light);border-radius:3px 3px 0 0;transition:left 0.25s,right 0.25s;}
+.tab-btn.active{color:white;}
+.tab-btn.active::after{left:12px;right:12px;}
+.main{max-width:600px;margin:0 auto;padding:0 16px 80px;position:relative;top:-32px;}
+.tab-panel{display:none;animation:fadeUp 0.3s ease;}
+.tab-panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--card-bg);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 2px 16px rgba(26,107,138,0.08);border:1px solid var(--border);}
+.card-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.card-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.icon-ocean{background:linear-gradient(135deg,#e8f5fb,#c5e8f5);}
+.icon-sand{background:linear-gradient(135deg,#fdf3e8,#f5dfc0);}
+.icon-coral{background:linear-gradient(135deg,#fdeee8,#f8d0c0);}
+.icon-palm{background:linear-gradient(135deg,#e8f5ee,#c5e8d5);}
+.icon-sunset{background:linear-gradient(135deg,#fdf0e8,#f5d5b8);}
+.card-title{font-size:15px;font-weight:700;color:var(--ocean-dark);line-height:1.2;}
+.card-subtitle{font-size:12px;color:var(--text-muted);margin-top:2px;}
+.info-row{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);gap:12px;}
+.info-row:last-child{border-bottom:none;padding-bottom:0;}
+.info-row:first-child{padding-top:0;}
+.info-label{font-size:12px;color:var(--text-muted);font-weight:500;flex-shrink:0;padding-top:1px;}
+.info-value{font-size:14px;font-weight:600;color:var(--text);text-align:right;word-break:break-all;}
+.info-value.code{font-family:'Courier New',monospace;font-size:20px;font-weight:800;color:var(--ocean);letter-spacing:3px;background:#eef7fc;padding:4px 12px;border-radius:8px;text-align:center;}
+.info-value.copy-wrap{display:flex;align-items:center;gap:6px;}
+.copy-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:11px;color:var(--ocean);cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;white-space:nowrap;transition:background 0.2s;}
+.copy-btn:hover{background:#eef7fc;}
+.copy-btn.copied{color:var(--palm);border-color:var(--palm);background:#e8f5ee;}
+.steps{display:flex;flex-direction:column;gap:10px;}
+.step{display:flex;gap:12px;align-items:flex-start;}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--ocean);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.step-text{font-size:13.5px;line-height:1.5;color:var(--text);}
+.step-text strong{color:var(--ocean-dark);}
+.checklist{display:flex;flex-direction:column;gap:8px;}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;background:var(--sand);border-radius:10px;cursor:pointer;transition:background 0.2s;border:1px solid transparent;}
+.check-item:hover{background:#f0e8d8;}
+.check-item.done{background:#eef9f2;border-color:rgba(45,106,79,0.2);}
+.check-box{width:20px;height:20px;border-radius:5px;border:2px solid #ccc;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all 0.2s;font-size:12px;}
+.check-item.done .check-box{background:var(--palm);border-color:var(--palm);color:white;}
+.check-label{font-size:13.5px;line-height:1.4;}
+.check-item.done .check-label{text-decoration:line-through;color:var(--text-muted);}
+.resto-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.resto-pill{background:var(--sand);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:6px;border:1px solid var(--border);}
+.alert{border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.5;display:flex;gap:10px;margin-bottom:14px;}
+.alert-warn{background:#fff8e8;border:1px solid #f0d080;}
+.alert-info{background:#eef7fc;border:1px solid #b8dff0;}
+.alert-green{background:#eef9f2;border:1px solid #a8d8bc;}
+.alert span{font-size:18px;flex-shrink:0;}
+.section-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);padding:8px 4px 6px;}
+.map-link{display:flex;align-items:center;gap:8px;background:var(--ocean);color:white;border-radius:10px;padding:12px 16px;text-decoration:none;font-size:13px;font-weight:600;transition:background 0.2s;margin-top:10px;}
+.map-link:hover{background:var(--ocean-dark);}
+.contact-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.contact-row:last-child{border-bottom:none;}
+.contact-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--ocean-light),var(--ocean-dark));color:white;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-name{font-size:14px;font-weight:600;}
+.contact-phone{font-size:13px;color:var(--text-muted);}
+.contact-call{margin-left:auto;background:var(--ocean);color:white;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:600;text-decoration:none;flex-shrink:0;transition:background 0.2s;}
+.contact-call:hover{background:var(--ocean-dark);}
+.transport-table{width:100%;border-collapse:collapse;font-size:13px;}
+.transport-table th{text-align:left;color:var(--text-muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:0.8px;padding:0 0 8px;}
+.transport-table td{padding:8px 0;border-top:1px solid var(--border);vertical-align:top;}
+.transport-table td:last-child{text-align:right;font-weight:600;color:var(--ocean-dark);}
+.footer{text-align:center;padding:20px 24px 40px;font-size:12px;color:var(--text-muted);}
+.footer strong{color:var(--ocean);}
+.wa-fab{position:fixed;bottom:24px;right:20px;z-index:999;display:flex;align-items:center;gap:10px;background:#25D366;color:white;border-radius:50px;padding:13px 20px 13px 16px;box-shadow:0 4px 20px rgba(37,211,102,0.45),0 2px 8px rgba(0,0,0,0.15);text-decoration:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;animation:wa-pulse 3s ease-in-out infinite;}
+.wa-fab:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 6px 28px rgba(37,211,102,0.55),0 3px 10px rgba(0,0,0,0.18);}
+.wa-fab:active{transform:scale(0.97);}
+.wa-fab svg{width:22px;height:22px;flex-shrink:0;}
+.wa-fab-label{white-space:nowrap;letter-spacing:0.2px;}
+@keyframes wa-pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.45),0 2px 8px rgba(0,0,0,0.15);}50%{box-shadow:0 4px 28px rgba(37,211,102,0.70),0 2px 12px rgba(0,0,0,0.18);}}
+.wa-fab.collapsed{padding:14px;border-radius:50%;}
+.wa-fab.collapsed .wa-fab-label{display:none;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">✦ Your Stay Guide</div>
+  <div class="hero-greeting">Welcome to <em>Nuevo<br>Vallarta!</em></div>
+  <div class="hero-subtitle">Aria Ocean Condominiums · Tower 3, Unit 206</div>
+  <div class="hero-info-row">
+    <div class="hero-chip"><span class="icon">🔑</span><div><div>Door Code</div><strong id="chip-code">2016093#</strong></div></div>
+    <div class="hero-chip"><span class="icon">📶</span><div><div>WiFi</div><strong>Aria Ocean WiFi</strong></div></div>
+    <div class="hero-chip"><span class="icon">🕒</span><div><div>Check-in / Out</div><strong>3pm / 11am</strong></div></div>
+  </div>
+</div>
+
+<div class="tab-bar-wrap">
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="arrive"><span class="tab-icon">✈️</span>ARRIVE</button>
+    <button class="tab-btn" data-tab="stay"><span class="tab-icon">🏖️</span>STAY</button>
+    <button class="tab-btn" data-tab="leave"><span class="tab-icon">🧳</span>LEAVE</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ARRIVE -->
+  <div class="tab-panel active" id="tab-arrive">
+
+    <div class="section-label">Getting Here</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-ocean">📍</div>
+        <div><div class="card-title">Property Address</div><div class="card-subtitle">Aria Ocean Condominiums</div></div>
+      </div>
+      <div class="info-row"><span class="info-label">Address</span><span class="info-value">Paseo de Los Cocoteros #435<br>Nuevo Vallarta, NAY 63732 · Mexico</span></div>
+      <div class="info-row"><span class="info-label">Unit</span><span class="info-value">Tower 3, Unit 206</span></div>
+      <div class="info-row"><span class="info-label">From Airport</span><span class="info-value">~20 minutes</span></div>
+      <a class="map-link" href="https://maps.google.com/?q=Paseo+de+Los+Cocoteros+435+Nuevo+Vallarta" target="_blank">🗺️ &nbsp;Open in Google Maps</a>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-coral">🔐</div>
+        <div><div class="card-title">Access & Door Code</div><div class="card-subtitle">lobby to register and show your ID</div></div>
+      </div>
+      <div class="info-row"><span class="info-label">Smart Lock Code</span><span class="info-value code" id="door-code-display">2016093#</span></div>
+      
+      <div class="info-row"><span class="info-label">Check-in Time</span><span class="info-value">3:00 PM</span></div>
+      <div class="info-row"><span class="info-label">Check-out Time</span><span class="info-value">11:00 AM</span></div>
+      <div class="info-row"><span class="info-label">Early/late</span><span class="info-value">$95 USD (advance only)</span></div>
+    </div>
+
+    <div class="alert alert-info">
+      <span>ℹ️</span>
+      <div>Aria Ocean Condominiums is a <strong>gated community</strong>. Only registered guests may enter. After clearing security, proceed to lobby to register and show your ID.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-ocean">📶</div>
+        <div><div class="card-title">WiFi Access</div><div class="card-subtitle">High-speed internet included</div></div>
+      </div>
+      <div class="info-row"><span class="info-label">Network</span><span class="info-value copy-wrap">Aria Ocean WiFi <button class="copy-btn" data-copy="Aria Ocean WiFi">Copy</button></span></div>
+      <div class="info-row"><span class="info-label">Password</span><span class="info-value copy-wrap">Eladio6961 <button class="copy-btn" data-copy="Eladio6961">Copy</button></span></div>
+    </div>
+
+    <div class="section-label">Airport Transportation</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-sand">🚐</div>
+        <div><div class="card-title">Mel's Transfer Service</div><div class="card-subtitle">Reliable, pre-arranged airport pickup</div></div>
+      </div>
+      <table class="transport-table">
+        <tr><th>Group Size</th><th>Rate (USD)</th></tr>
+        <tr><td>4–8 passengers</td><td>$210 round-trip</td></tr>
+        <tr><td>9–12 passengers</td><td>$250 round-trip</td></tr>
+        <tr><td>Up to 1hr shopping stop</td><td>+$40</td></tr>
+      </table>
+      <div style="margin-top:12px;font-size:12.5px;color:var(--text-muted);line-height:1.6;">
+        💳 Payment in advance required · 🚗 Return pickup 2.5 hrs before departure · 🧒 Car seats available
+      </div>
+    </div>
+
+    <div class="alert alert-warn">
+      <span>💱</span>
+      <div>For best currency exchange, ask your driver to stop at a <strong>Casa de Cambio</strong> — avoid exchanging at the airport. LaComer and Mega Soriana on the way; Walmart and Chedraui nearby.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-ocean">🅿️</div>
+        <div><div class="card-title">Parking</div></div>
+      </div>
+      <div style="font-size:13.5px;line-height:1.6;color:var(--text);">No assigned outdoor parking if you arrive in your own vehicle.</div>
+    </div>
+
+    
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-coral">📞</div>
+        <div><div class="card-title">24/7 Contact</div><div class="card-subtitle">We're always here for you</div></div>
+      </div>
+      <div class="contact-row"><div class="contact-avatar">NA</div><div><div class="contact-name">Nelly Arvizu-Baykal</div><div class="contact-phone">832-875-0470</div></div><a class="contact-call" href="tel:8328750470">Call</a></div>
+      <div class="contact-row"><div class="contact-avatar">KB</div><div><div class="contact-name">Kent Baykal</div><div class="contact-phone">281-745-6640</div></div><a class="contact-call" href="tel:2817456640">Call</a></div>
+      <div class="info-row" style="margin-top:6px;"><span class="info-label">Email</span><span class="info-value"><a href="mailto:info@mexicanresorts.com" style="color:var(--ocean);">info@mexicanresorts.com</a></span></div>
+      <div class="info-row"><span class="info-label">Website</span><span class="info-value"><a href="https://www.mexicanresorts.com" target="_blank" style="color:var(--ocean);">mexicanresorts.com</a></span></div>
+    </div>
+
+  </div><!-- /arrive -->
+
+
+  <!-- STAY -->
+  <div class="tab-panel" id="tab-stay">
+
+    <div class="section-label">House Rules & Essentials</div>
+
+    <div class="alert alert-warn">
+      <span>⚡</span>
+      <div><strong>A/C is critical in Mexico.</strong> Keep windows & doors tightly closed when A/C is running. Don't set below <strong>22°C / 72°F</strong> — the condenser freezes and can take up to 2 days to repair. Turn off or raise temp when leaving.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-sand">🏠</div>
+        <div><div class="card-title">Property Rules</div><div class="card-subtitle">HOA fines apply for violations</div></div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">🚫</div><div class="step-text"><strong>No towels/clothes</strong> on terraces or balconies (HOA fine).</div></div>
+        <div class="step"><div class="step-num">🔇</div><div class="step-text"><strong>Quiet hours after 10pm.</strong> No loud music or noise.</div></div>
+        <div class="step"><div class="step-num">👥</div><div class="step-text"><strong>Registered guests only.</strong> Visitors not allowed except essential service personnel.</div></div>
+        <div class="step"><div class="step-num">💧</div><div class="step-text">Remove sand from clothing/shoes; no food in bedrooms or living room.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-ocean">🧹</div>
+        <div><div class="card-title">Housekeeping</div></div>
+      </div>
+      <div style="font-size:13.5px;line-height:1.6;color:var(--text);">Cleaning service available during stay for $700 pesos (~$40 USD), paid in cash to housekeeper.</div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-palm">🧴</div>
+        <div><div class="card-title">Supplies Included</div><div class="card-subtitle">Starter kit at check-in</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;">
+        <span style="background:var(--sand);border-radius:8px;padding:6px 12px;font-size:12.5px;">💧 5-gal water</span>
+        <span style="background:var(--sand);border-radius:8px;padding:6px 12px;font-size:12.5px;">🧼 Hand & body soap</span>
+        <span style="background:var(--sand);border-radius:8px;padding:6px 12px;font-size:12.5px;">🧻 Toilet paper</span>
+        <span style="background:var(--sand);border-radius:8px;padding:6px 12px;font-size:12.5px;">🗑️ Trash bags</span>
+        <span style="background:var(--sand);border-radius:8px;padding:6px 12px;font-size:12.5px;">🍽️ Dish detergent</span>
+        <span style="background:var(--sand);border-radius:8px;padding:6px 12px;font-size:12.5px;">🏖️ Pool/beach towels</span>
+      </div>
+      <div style="margin-top:12px;font-size:12.5px;color:var(--text-muted);">💡 Water refills: $50 pesos at reception. Convenience stores nearby for resupply.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-coral">🔒</div>
+        <div><div class="card-title">Safety Box</div><div class="card-subtitle">Master bathroom closet</div></div>
+      </div>
+      <div style="font-size:13.5px;line-height:1.6;color:var(--text);">Operates with a key — only one exists. <strong>Please return the key before checking out.</strong></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-sand">🌊</div>
+        <div><div class="card-title">Pool/Beach Towels</div></div>
+      </div>
+      <div class="alert alert-warn" style="margin-bottom:0;"><span>⚠️</span><div>Lost or heavily stained towels: <strong>$25 USD each.</strong> Please return all items taken from the condo (kitchen items, chairs, umbrellas, etc.).</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-coral">💳</div>
+        <div><div class="card-title">Damage Deposit</div><div class="card-subtitle">$350 USD hold · auto-released</div></div>
+      </div>
+      <div style="font-size:13.5px;color:var(--text);line-height:1.6;">One day before departure a <strong>$350 USD hold</strong> appears on your card. After unit inspection, it auto-releases within <strong>5–7 business days.</strong></div>
+    </div>
+
+    <div class="section-label">Dining & Local Tips</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-sunset">🍽️</div>
+        <div><div class="card-title">Top Nearby Restaurants</div><div class="card-subtitle">Walking distance & short drive</div></div>
+      </div>
+      <div class="resto-grid"><div class="resto-pill">🍳 Eddie's Place</div><div class="resto-pill">🍝 Buonissimo</div><div class="resto-pill">🦞 Barracuda</div><div class="resto-pill">🦐 8 Tostadas</div><div class="resto-pill">🐟 La Laguna</div><div class="resto-pill">🍕 La Dolce Vita</div><div class="resto-pill">🍣 Nicksan</div><div class="resto-pill">🦞 Blue Shrimp</div><div class="resto-pill">🥩 Buenos Aires</div><div class="resto-pill">🌯 Fajitas Republic</div><div class="resto-pill">🥩 La Vaca Argentina</div><div class="resto-pill">🍕 Domino's Pizza</div><div class="resto-pill">🍔 McDonald's</div><div class="resto-pill">🥪 Subway</div><div class="resto-pill">☕ Starbucks</div></div>
+    </div>
+
+    <div class="alert alert-green">
+      <span>📍</span>
+      <div>Plaza Paradise area — restaurants, hospital, catholic church and casino all nearby.</div>
+    </div>
+
+  </div><!-- /stay -->
+
+
+  <!-- LEAVE -->
+  <div class="tab-panel" id="tab-leave">
+
+    <div class="section-label">Checkout Checklist</div>
+
+    <div class="alert alert-info">
+      <span>🕙</span>
+      <div>Checkout time is <strong>11:00 AM.</strong> Late checkout ($95 USD) is available <em>when possible</em> — arrange in advance.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-coral">✅</div>
+        <div><div class="card-title">Before You Leave</div><div class="card-subtitle">Tap each item when done</div></div>
+      </div>
+      <div class="checklist" id="checkout-checklist">
+        <div class="check-item" data-id="ac"><div class="check-box"></div><div class="check-label">Turn off <strong>all A/C units</strong></div></div>
+        <div class="check-item" data-id="lights"><div class="check-box"></div><div class="check-label">Turn off <strong>all lights and appliances</strong></div></div>
+        <div class="check-item" data-id="windows"><div class="check-box"></div><div class="check-label">Close all <strong>windows and blinds</strong></div></div>
+        <div class="check-item" data-id="safekey"><div class="check-box"></div><div class="check-label">Return the <strong>safety box key</strong> to closet</div></div>
+        <div class="check-item" data-id="bracelets"><div class="check-box"></div><div class="check-label">Stop by reception to <strong>have bracelets removed</strong> ($1,000 pesos charge per bracelet kept)</div></div>
+        <div class="check-item" data-id="towels"><div class="check-box"></div><div class="check-label">Return all <strong>pool/beach towels</strong></div></div>
+        <div class="check-item" data-id="kitchen"><div class="check-box"></div><div class="check-label">Return all <strong>kitchen items</strong> taken from condo</div></div>
+        <div class="check-item" data-id="personal"><div class="check-box"></div><div class="check-label">Collect all <strong>personal belongings</strong></div></div>
+        <div class="check-item" data-id="luggage"><div class="check-box"></div><div class="check-label">Late flight? Luggage may be stored until 3pm — confirm in advance</div></div>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <div style="font-size:28px;margin-bottom:8px;">⭐️⭐️⭐️⭐️⭐️</div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--ocean-dark);margin-bottom:6px;">We hope you loved your stay!</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:16px;">Your review means the world to us and helps future guests discover this place. Takes just 30 seconds. 🙏</div>
+      <a href="https://www.airbnb.com" target="_blank" style="display:inline-block;background:var(--coral);color:white;border-radius:10px;padding:12px 28px;font-size:14px;font-weight:700;text-decoration:none;">Leave a Review</a>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-ocean">🔄</div>
+        <div><div class="card-title">Come Back Soon!</div><div class="card-subtitle">Book direct & save</div></div>
+      </div>
+      <div style="font-size:13.5px;line-height:1.6;color:var(--text);">Book your next stay directly at <a href="https://www.mexicanresorts.com" target="_blank" style="color:var(--ocean);font-weight:600;">mexicanresorts.com</a> and save on platform fees. Reach us anytime at <a href="mailto:info@mexicanresorts.com" style="color:var(--ocean);">info@mexicanresorts.com</a>.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-sand">🚐</div>
+        <div><div class="card-title">Airport Return Transfer</div><div class="card-subtitle">Mel's Transport</div></div>
+      </div>
+      <div style="font-size:13.5px;line-height:1.7;color:var(--text);">Pickup is scheduled <strong>2.5 hours before departure.</strong> If you need an earlier pickup, notify us at least <strong>24 hours in advance.</strong><br><br>🧒 Car seats available — just let us know.</div>
+    </div>
+
+  </div><!-- /leave -->
+
+</div>
+
+<div class="footer">
+  <strong>Aria Ocean 206 · Nuevo Vallarta</strong><br>
+  Questions? Call/text us 24/7 · 832-875-0470<br>
+  <a href="https://www.mexicanresorts.com" target="_blank" style="color:var(--ocean);">mexicanresorts.com</a>
+</div>
+
+<a id="wa-fab" class="wa-fab" href="https://wa.me/18328750470?text=Hi%20Nelly%20%26%20Kent%21%20I%27m%20staying%20at%20Aria%20Ocean%20206%20and%20need%20some%20help%20%F0%9F%8F%96%EF%B8%8F" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16.002 3C9.374 3 4 8.373 4 15c0 2.387.68 4.617 1.86 6.504L4 29l7.697-1.835A12.94 12.94 0 0016.002 28C22.629 28 28 22.627 28 16S22.629 3 16.002 3zm0 2.18c5.424 0 9.82 4.396 9.82 9.82 0 5.425-4.396 9.82-9.82 9.82a9.78 9.78 0 01-4.98-1.361l-.357-.213-3.71.885.92-3.609-.233-.373A9.779 9.779 0 016.18 16c0-5.424 4.398-9.82 9.822-9.82zm-3.29 5.12c-.2 0-.524.074-.798.37-.275.297-1.05 1.025-1.05 2.499 0 1.474 1.075 2.898 1.225 3.098.148.2 2.097 3.198 5.07 4.348 2.502.988 3.01.79 3.552.74.543-.048 1.75-.714 2-1.404.25-.69.25-1.28.174-1.404-.073-.124-.274-.198-.573-.348-.3-.15-1.75-.864-2.02-.963-.27-.1-.47-.15-.672.15-.2.298-.773.963-.948 1.163-.174.2-.348.223-.648.074-.3-.15-1.265-.466-2.41-1.488-.89-.795-1.49-1.775-1.664-2.075-.174-.298-.02-.46.13-.608.135-.134.3-.348.45-.523.148-.174.198-.298.298-.498.1-.199.05-.374-.025-.523-.075-.15-.664-1.63-.916-2.228-.24-.576-.49-.497-.672-.506l-.573-.01a1.1 1.1 0 00-.796.374z"/>
+  </svg>
+  <span class="wa-fab-label">Chat with us</span>
+</a>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const guestName = params.get('name');
+const doorCode = params.get('code') || '2016093#';
+
+if (guestName) {
+  document.querySelector('.hero-greeting').innerHTML = `Welcome, <em>${guestName}</em>!<br><span style="font-size:0.75em;opacity:0.85">Nuevo Vallarta!</span>`;
+}
+
+document.getElementById('chip-code').textContent = doorCode;
+document.getElementById('door-code-display').textContent = doorCode;
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+    });
+  });
+});
+
+const checklistKey = 'aria-ocean-206_checklist';
+const saved = JSON.parse(localStorage.getItem(checklistKey) || '{}');
+document.querySelectorAll('.check-item').forEach(item => {
+  const id = item.dataset.id;
+  if (saved[id]) { item.classList.add('done'); item.querySelector('.check-box').textContent = '✓'; }
+  item.addEventListener('click', () => {
+    const isDone = item.classList.toggle('done');
+    item.querySelector('.check-box').textContent = isDone ? '✓' : '';
+    saved[id] = isDone;
+    localStorage.setItem(checklistKey, JSON.stringify(saved));
+  });
+});
+
+const waFab = document.getElementById('wa-fab');
+let collapseTimer = setTimeout(() => waFab.classList.add('collapsed'), 6000);
+waFab.addEventListener('mouseenter', () => { waFab.classList.remove('collapsed'); clearTimeout(collapseTimer); });
+waFab.addEventListener('mouseleave', () => { collapseTimer = setTimeout(() => waFab.classList.add('collapsed'), 3000); });
+waFab.addEventListener('touchstart', () => {
+  waFab.classList.remove('collapsed');
+  clearTimeout(collapseTimer);
+  collapseTimer = setTimeout(() => waFab.classList.add('collapsed'), 4000);
+}, { passive: true });
+
+const guestNameForWA = params.get('name');
+if (guestNameForWA) {
+  const msg = encodeURIComponent(`Hi Nelly & Kent! I'm ${guestNameForWA}, staying at Aria Ocean 206 and need some help 🏖️`);
+  waFab.href = `https://wa.me/18328750470?text=${msg}`;
+}
+</script>
+</body>
+</html>
